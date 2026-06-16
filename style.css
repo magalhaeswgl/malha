@@ -1,0 +1,65 @@
+/* ===== RESET E CONFIGURAÇÃO GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.square-container {
+    width: 400px;
+    height: 400px;
+    position: relative;
+}
+
+.distort-square {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #ffc27d 0%, #ffa726 100%);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: none;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+}
+
+.cursor-sphere {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+    border: 1px solid rgba(255,194,125,0.4);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: all 0.12s ease-out;
+    display: none;
+    box-shadow: 0 0 20px rgba(255,194,125,0.25);
+}
+
+.cursor-sphere.visible {
+    display: block;
+}
